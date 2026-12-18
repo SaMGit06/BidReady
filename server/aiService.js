@@ -112,11 +112,14 @@ async function callModelJson(config, systemPrompt, userPrompt) {
     if (config.provider === 'gemini') {
       const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
         config.model
-      )}:generateContent?key=${encodeURIComponent(config.apiKey)}`;
+      )}:generateContent`;
 
       const res = await fetch(endpoint, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          'x-goog-api-key': config.apiKey,
+        },
         signal: controller.signal,
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: systemPrompt }] },
